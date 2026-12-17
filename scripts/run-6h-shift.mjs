@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildMorningSummary,
   createNightShiftDependencies,
@@ -9,35 +10,16 @@ import {
 } from "../src/workflow/night-shift-workflow.mjs";
 
 /**
- * Load `.env` from `cwd` if present without overriding existing process environment variables.
+ * Load `.env` from `cwd` if present without crashing when absent.
  * @param {string} cwd
  */
-function loadDotEnvIfPresent(cwd) {
+export function loadDotEnvIfPresent(cwd) {
   const envPath = path.join(cwd, ".env");
   if (!existsSync(envPath)) {
     return;
   }
   try {
-    if (typeof process.loadEnvFile === "function") {
-      process.loadEnvFile(envPath);
-      return;
-    }
-    const raw = readFileSync(envPath, "utf8");
-    for (const line of raw.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("#")) {
-        continue;
-      }
-      const eqIdx = trimmed.indexOf("=");
-      if (eqIdx <= 0) {
-        continue;
-      }
-      const key = trimmed.slice(0, eqIdx).trim();
-      const val = trimmed.slice(eqIdx + 1).trim();
-      if (key && !(key in process.env)) {
-        process.env[key] = val;
-      }
-    }
+    process.loadEnvFile(envPath);
   } catch {
     // Non-fatal: environment variables may already be provided by caller or daemon runner.
   }
@@ -49,7 +31,7 @@ function loadDotEnvIfPresent(cwd) {
  * @param {string} cycleShiftId
  * @param {Record<string, Record<string, unknown>>} aggregatedItems
  */
-function collectCycleOutcomes(stateDir, cycleShiftId, aggregatedItems) {
+export function collectCycleOutcomes(stateDir, cycleShiftId, aggregatedItems) {
   const outcomePath = path.join(stateDir, "shift-outcomes.json");
   if (!existsSync(outcomePath)) {
     return;
@@ -75,7 +57,7 @@ function collectCycleOutcomes(stateDir, cycleShiftId, aggregatedItems) {
  * @param {number} fallback
  * @returns {number}
  */
-function readNumericFlag(argv, flag, fallback) {
+export function readNumericFlag(argv, flag, fallback) {
   const idx = argv.indexOf(flag);
   if (idx === -1 || idx + 1 >= argv.length) {
     return fallback;
@@ -106,21 +88,26 @@ function sleepWithAbort(ms, signal) {
 /**
  * Run an unattended 6h+ Night Shift supervisor loop with heartbeat cycles,
  * crash recovery on startup if a pending checkpoint exists, and automatic Morning Brief generation.
+ * @param {object} [options]
+ * @param {string[]} [options.argv]
+ * @param {string} [options.cwd]
+ * @param {ReturnType<typeof createNightShiftDependencies>} [options.deps]
+ * @returns {Promise<{ cycles: number, attemptedCount: number, fixedCount: number, durationLabel: string }>}
  */
-async function main() {
-  const argv = process.argv.slice(2);
+export async function runShiftSupervisor(options = {}) {
+  const argv = options.argv ?? process.argv.slice(2);
   const targetHours = readNumericFlag(argv, "--hours", 6.25);
   const intervalMinutes = readNumericFlag(argv, "--interval-min", 15);
   const maxCycles = Math.floor(readNumericFlag(argv, "--max-cycles", 0));
   const dryRun = argv.includes("--dry-run") || process.env.NIGHTSHIFT_DRY_RUN === "true";
-  const cwd = path.resolve(import.meta.dirname, "..");
+  const cwd = options.cwd ?? path.resolve(import.meta.dirname, "..");
   loadDotEnvIfPresent(cwd);
 
-  const deps = createNightShiftDependencies({ cwd, dryRun, echoConsole: true });
+  const deps = options.deps ?? createNightShiftDependencies({ cwd, dryRun, echoConsole: true });
   const abortController = new AbortController();
   const stopSignals = ["SIGINT", "SIGTERM"];
   for (const sig of stopSignals) {
-    process.on(sig, () => {
+    process.once(sig, () => {
       deps.logger.warn("ShiftDaemon", `Received ${sig}; finishing gracefully before writing Morning Brief.`);
       abortController.abort();
     });
@@ -183,9 +170,17 @@ async function main() {
   finalSummary.sonarDeltaLabel = `-${Math.max(0, sonarIssuesBefore - sonarIssuesAfter)} resolved (${sonarIssuesAfter} open)`;
   await deps.morningBrief.generate(finalSummary);
   deps.logger.info("ShiftDaemon", `Unattended supervisor exited cleanly after ${cycle} cycle(s) (${durationLabel}).`);
+  return {
+    cycles: cycle,
+    attemptedCount: Number(finalSummary.attemptedCount ?? 0),
+    fixedCount: Number(finalSummary.fixedCount ?? 0),
+    durationLabel
+  };
 }
 
-main().catch((error) => {
-  process.stderr.write(`Daemon fatal error: ${error instanceof Error ? error.stack : String(error)}\n`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runShiftSupervisor().catch((error) => {
+    process.stderr.write(`Daemon fatal error: ${error instanceof Error ? error.stack : String(error)}\n`);
+    process.exitCode = 1;
+  });
+}
