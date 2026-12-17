@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   buildMorningSummary,
@@ -6,6 +7,66 @@ import {
   resumeNightShift,
   startNightShift
 } from "../src/workflow/night-shift-workflow.mjs";
+
+/**
+ * Load `.env` from `cwd` if present without overriding existing process environment variables.
+ * @param {string} cwd
+ */
+function loadDotEnvIfPresent(cwd) {
+  const envPath = path.join(cwd, ".env");
+  if (!existsSync(envPath)) {
+    return;
+  }
+  try {
+    if (typeof process.loadEnvFile === "function") {
+      process.loadEnvFile(envPath);
+      return;
+    }
+    const raw = readFileSync(envPath, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) {
+        continue;
+      }
+      const eqIdx = trimmed.indexOf("=");
+      if (eqIdx <= 0) {
+        continue;
+      }
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim();
+      if (key && !(key in process.env)) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Non-fatal: environment variables may already be provided by caller or daemon runner.
+  }
+}
+
+/**
+ * Read accumulated per-item outcomes from `state/shift-outcomes.json` into a persistent map.
+ * @param {string} stateDir
+ * @param {string} cycleShiftId
+ * @param {Record<string, Record<string, unknown>>} aggregatedItems
+ */
+function collectCycleOutcomes(stateDir, cycleShiftId, aggregatedItems) {
+  const outcomePath = path.join(stateDir, "shift-outcomes.json");
+  if (!existsSync(outcomePath)) {
+    return;
+  }
+  try {
+    const raw = readFileSync(outcomePath, "utf8").trim();
+    if (!raw) {
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    for (const [itemId, itemState] of Object.entries(parsed?.items ?? {})) {
+      aggregatedItems[`${cycleShiftId}:${itemId}`] = itemState;
+    }
+  } catch {
+    // Preserve previously aggregated cycle outcomes if an intermediate read races or fails.
+  }
+}
 
 /**
  * Parse numeric CLI flags like `--hours 6.25` or `--interval-min 15`.
@@ -53,6 +114,7 @@ async function main() {
   const maxCycles = Math.floor(readNumericFlag(argv, "--max-cycles", 0));
   const dryRun = argv.includes("--dry-run") || process.env.NIGHTSHIFT_DRY_RUN === "true";
   const cwd = path.resolve(import.meta.dirname, "..");
+  loadDotEnvIfPresent(cwd);
 
   const deps = createNightShiftDependencies({ cwd, dryRun, echoConsole: true });
   const abortController = new AbortController();
@@ -67,12 +129,16 @@ async function main() {
   const startMs = Date.now();
   const deadlineMs = startMs + targetHours * 3_600_000;
   let cycle = 0;
+  const aggregatedItems = {};
+  const initialIssuesRes = await deps.sonarClient.fetchOpenIssues({ pageSize: 1 });
+  const sonarIssuesBefore = initialIssuesRes.ok ? initialIssuesRes.total : 0;
 
   deps.logger.info("ShiftDaemon", `Starting unattended supervisor: targetHours=${targetHours}, intervalMin=${intervalMinutes}, dryRun=${dryRun}`);
 
   if (deps.checkpointStore.hasPendingRecovery()) {
     deps.logger.recovery("ShiftDaemon", "Found interrupted shift checkpoint on startup; resuming before new cycles.");
     await resumeNightShift({ cwd, dryRun, deps });
+    collectCycleOutcomes(deps.stateDir, "recovered-startup", aggregatedItems);
   }
 
   while (!abortController.signal.aborted && Date.now() < deadlineMs) {
@@ -82,6 +148,7 @@ async function main() {
 
     try {
       await startNightShift({ cwd, dryRun, shiftId: cycleShiftId, deps });
+      collectCycleOutcomes(deps.stateDir, cycleShiftId, aggregatedItems);
     } catch (error) {
       deps.logger.error("ShiftDaemon", `Cycle #${cycle} failed: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -99,6 +166,8 @@ async function main() {
     await sleepWithAbort(sleepMs, abortController.signal);
   }
 
+  const finalIssuesRes = await deps.sonarClient.fetchOpenIssues({ pageSize: 1 });
+  const sonarIssuesAfter = finalIssuesRes.ok ? finalIssuesRes.total : sonarIssuesBefore;
   const totalMinutes = Math.max(1, Math.round((Date.now() - startMs) / 60_000));
   const durationLabel = `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`;
   const finalSummary = buildMorningSummary({
@@ -107,8 +176,11 @@ async function main() {
     startedAt: new Date(startMs).toISOString(),
     durationLabel,
     crashRecoveries: deps.checkpointStore.load()?.crashRecoveries ?? 0,
-    outcomes: { items: {} }
+    sonarIssuesBefore,
+    outcomes: { items: aggregatedItems }
   });
+  finalSummary.sonarIssuesAfter = sonarIssuesAfter;
+  finalSummary.sonarDeltaLabel = `-${Math.max(0, sonarIssuesBefore - sonarIssuesAfter)} resolved (${sonarIssuesAfter} open)`;
   await deps.morningBrief.generate(finalSummary);
   deps.logger.info("ShiftDaemon", `Unattended supervisor exited cleanly after ${cycle} cycle(s) (${durationLabel}).`);
 }

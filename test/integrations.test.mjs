@@ -40,6 +40,24 @@ test("SonarQubeClient parses issues and quality gate payloads cleanly", async ()
   assert.equal(gateRes.ok, true);
   assert.equal(gateRes.passed, false);
   assert.equal(gateRes.conditions[0].metricKey, "new_code_smells");
+
+  const fallbackClient = new SonarQubeClient({
+    token: "mock-token-for-unit-test",
+    projectKey: "briantrivo_nightshift-crew",
+    fetchFn: async (url) => {
+      if (url.includes("branch=nightshift")) {
+        return { ok: false, status: 404, json: async () => ({}) };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ projectStatus: { status: "OK", conditions: [] } })
+      };
+    }
+  });
+  const fallbackGate = await fallbackClient.fetchQualityGateStatus({ branch: "nightshift/2026-12-17/item-1" });
+  assert.equal(fallbackGate.ok, true);
+  assert.equal(fallbackGate.passed, true);
 });
 
 test("TirionBridge uses verified headless CLI flags, hashes prompts, and bounds retries <= 2", async () => {

@@ -162,10 +162,16 @@ export class SonarQubeClient {
         error: "SONAR_TOKEN not configured"
       };
     }
-    const res = await this.getJson("/api/qualitygates/project_status", {
+    const queryParams = {
       projectKey: this.projectKey,
       branch: options.branch ?? ""
-    });
+    };
+    let res = await this.getJson("/api/qualitygates/project_status", queryParams);
+    if (!res.ok && res.status === 404 && queryParams.branch) {
+      res = await this.getJson("/api/qualitygates/project_status", {
+        projectKey: this.projectKey
+      });
+    }
     if (!res.ok) {
       return {
         ok: false,
