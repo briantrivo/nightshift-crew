@@ -16,7 +16,8 @@ function hardKillProcess(child) {
     return;
   }
   if (process.platform === "win32") {
-    spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    const taskkillExe = path.join(process.env.SystemRoot || String.raw`C:\Windows`, "System32", "taskkill.exe");
+    spawnSync(taskkillExe, ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
     return;
   }
   child.kill("SIGKILL");

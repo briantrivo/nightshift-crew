@@ -60,7 +60,12 @@ export class SonarQubeClient {
    * @param {typeof fetch} [options.fetchFn]
    */
   constructor(options = {}) {
-    this.hostUrl = (options.hostUrl ?? process.env.SONAR_HOST_URL ?? DEFAULT_HOST_URL).replace(/\/+$/, "");
+    const rawHostUrl = String(options.hostUrl ?? process.env.SONAR_HOST_URL ?? DEFAULT_HOST_URL);
+    let end = rawHostUrl.length;
+    while (end > 0 && rawHostUrl[end - 1] === "/") {
+      end -= 1;
+    }
+    this.hostUrl = rawHostUrl.slice(0, end);
     this.token = options.token ?? process.env.SONAR_TOKEN ?? "";
     this.projectKey = options.projectKey ?? process.env.SONAR_PROJECT_KEY ?? "briantrivo_nightshift-crew";
     this.organization = options.organization ?? process.env.SONAR_ORGANIZATION ?? "briantrivo";

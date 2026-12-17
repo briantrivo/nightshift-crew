@@ -23,12 +23,19 @@ const BLOCKED_PATH_PATTERNS = [
  * @returns {string}
  */
 function sanitizeBranchSegment(value) {
-  const cleaned = String(value)
+  const normalized = String(value)
     .trim()
     .toLowerCase()
-    .replaceAll(/[^a-z0-9._-]+/g, "-")
-    .replaceAll(/^-+|-+$/g, "");
-  return cleaned || "task";
+    .replaceAll(/[^a-z0-9._-]+/g, "-");
+  let start = 0;
+  let end = normalized.length;
+  while (start < end && normalized[start] === "-") {
+    start += 1;
+  }
+  while (end > start && normalized[end - 1] === "-") {
+    end -= 1;
+  }
+  return normalized.slice(start, end) || "task";
 }
 
 /**
