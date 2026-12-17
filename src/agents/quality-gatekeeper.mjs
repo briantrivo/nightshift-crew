@@ -1,4 +1,19 @@
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+/**
+ * Resolve `npm` safely without `shell: true` so Windows Node 22/24 does not fail with `EINVAL` on `.cmd`.
+ * @param {string} [execPath]
+ * @returns {{ command: string, args: string[] }}
+ */
+export function resolveNpmCommand(execPath = process.execPath) {
+  const bundledNpmCli = path.join(path.dirname(execPath), "node_modules", "npm", "bin", "npm-cli.js");
+  if (existsSync(bundledNpmCli)) {
+    return { command: execPath, args: [bundledNpmCli, "test"] };
+  }
+  return { command: "npm", args: ["test"] };
+}
 
 /**
  * Default local test runner executing `npm test` safely via `execFileSync`.
@@ -6,9 +21,9 @@ import { execFileSync } from "node:child_process";
  * @returns {{ ok: boolean, output: string }}
  */
 function defaultTestRunner(cwd) {
-  const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+  const { command, args } = resolveNpmCommand();
   try {
-    const stdout = execFileSync(npmCmd, ["test"], {
+    const stdout = execFileSync(command, args, {
       cwd,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"]

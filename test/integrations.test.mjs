@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
+import { QualityGatekeeper, resolveNpmCommand } from "../src/agents/quality-gatekeeper.mjs";
 import { SonarQubeClient, parseIssuesPayload, parseQualityGatePayload } from "../src/integrations/sonarqube-client.mjs";
 import { TirionBridge, buildTirionArgs, hashPrompt } from "../src/integrations/tirion-bridge.mjs";
 import { GitHubClient, parseGitNumstat } from "../src/integrations/github-client.mjs";
@@ -120,4 +124,43 @@ test("GitHubClient parses numstat and enforces isolated branch on Draft PR creat
   });
   assert.equal(validPr.ok, true);
   assert.equal(validPr.draftUrl, "https://github.com/briantrivo/nightshift-crew/pull/99");
+});
+
+test("QualityGatekeeper resolves bundled npm-cli safely on Windows and executes real test scripts", async () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "ns-gk-"));
+  try {
+    const missingResolved = resolveNpmCommand(path.join(dir, "missing", "node.exe"));
+    assert.deepEqual(missingResolved, { command: "npm", args: ["test"] });
+
+    const fakeBinDir = path.join(dir, "fake-node");
+    const fakeNpmDir = path.join(fakeBinDir, "node_modules", "npm", "bin");
+    mkdirSync(fakeNpmDir, { recursive: true });
+    const fakeNpmCli = path.join(fakeNpmDir, "npm-cli.js");
+    writeFileSync(fakeNpmCli, "", "utf8");
+    const fakeNode = path.join(fakeBinDir, "node.exe");
+    const bundledResolved = resolveNpmCommand(fakeNode);
+    assert.deepEqual(bundledResolved, { command: fakeNode, args: [fakeNpmCli, "test"] });
+
+    const tinyPkgDir = path.join(dir, "tiny-pkg");
+    mkdirSync(tinyPkgDir, { recursive: true });
+    writeFileSync(
+      path.join(tinyPkgDir, "package.json"),
+      JSON.stringify({ name: "tiny", version: "1.0.0", scripts: { test: "node -e \"console.log('ok')\"" } }),
+      "utf8"
+    );
+    const gk = new QualityGatekeeper({ sonarClient: null, githubClient: null });
+    const passRes = await gk.verifyTests(tinyPkgDir);
+    assert.equal(passRes.ok, true);
+    assert.ok(passRes.output.includes("ok"));
+
+    writeFileSync(
+      path.join(tinyPkgDir, "package.json"),
+      JSON.stringify({ name: "tiny", version: "1.0.0", scripts: { test: "node -e \"process.exit(1)\"" } }),
+      "utf8"
+    );
+    const failRes = await gk.verifyTests(tinyPkgDir);
+    assert.equal(failRes.ok, false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
