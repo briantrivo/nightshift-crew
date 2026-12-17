@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -98,6 +98,11 @@ test("6h shift supervisor loads env, aggregates cycle outcomes, and writes summa
 
   try {
     loadDotEnvIfPresent(path.join(dir, "missing-subdir"));
+    const badEnvDir = mkdtempSync(path.join(os.tmpdir(), "ns-badenv-"));
+    mkdirSync(path.join(badEnvDir, ".env"));
+    loadDotEnvIfPresent(badEnvDir);
+    rmSync(badEnvDir, { recursive: true, force: true });
+
     loadDotEnvIfPresent(dir);
     assert.equal(process.env.NIGHTSHIFT_TEST_ENV, "loaded_from_test");
     assert.equal(readNumericFlag([], "--hours", 7), 7);
@@ -119,7 +124,7 @@ test("6h shift supervisor loads env, aggregates cycle outcomes, and writes summa
     });
 
     const summary = await runShiftSupervisor({
-      argv: ["--hours", "0.01", "--interval-min", "0.01", "--max-cycles", "2", "--dry-run"],
+      argv: ["--hours", "0.01", "--interval-min", "0.0001", "--max-cycles", "2", "--dry-run"],
       cwd: dir,
       deps
     });
@@ -129,8 +134,57 @@ test("6h shift supervisor loads env, aggregates cycle outcomes, and writes summa
     assert.equal(summary.fixedCount, summary.attemptedCount);
 
     const collected = {};
+    collectCycleOutcomes(path.join(dir, "no-such-state"), "missing", collected);
     collectCycleOutcomes(stateDir, "extra", collected);
     assert.ok(Object.keys(collected).length >= 1);
+
+    writeFileSync(path.join(stateDir, "shift-outcomes.json"), " ", "utf8");
+    collectCycleOutcomes(stateDir, "empty", collected);
+    writeFileSync(path.join(stateDir, "shift-outcomes.json"), "{invalid", "utf8");
+    collectCycleOutcomes(stateDir, "invalid", collected);
+
+    const recoveryDir = mkdtempSync(path.join(os.tmpdir(), "ns-sup-rec-"));
+    const recDeps = createNightShiftDependencies({
+      cwd: recoveryDir,
+      stateDir: path.join(recoveryDir, "state"),
+      runsDir: path.join(recoveryDir, "runs"),
+      reportsDir: path.join(recoveryDir, "reports"),
+      dryRun: true,
+      echoConsole: false,
+      sonarClient: {
+        fetchOpenIssues: async () => ({ ok: false, configured: false, total: 0, issues: [] }),
+        fetchQualityGateStatus: async () => ({ ok: false, configured: false, status: "UNCONFIGURED", passed: false, conditions: [] })
+      },
+      testRunner: async () => ({ ok: true, output: "ok" })
+    });
+    let checkedRecovery = false;
+    recDeps.checkpointStore = {
+      hasPendingRecovery: () => {
+        if (!checkedRecovery) {
+          checkedRecovery = true;
+          return true;
+        }
+        return false;
+      },
+      load: () => ({ shiftId: "pre-crash-shift", status: "completed", crashRecoveries: 1 }),
+      save: () => {}
+    };
+    let thrownOnce = false;
+    const origDiscover = recDeps.scout.discover.bind(recDeps.scout);
+    recDeps.scout.discover = async (opts) => {
+      if (!thrownOnce) {
+        thrownOnce = true;
+        throw new Error("Simulated scout hiccup");
+      }
+      return origDiscover(opts);
+    };
+    const recSummary = await runShiftSupervisor({
+      argv: ["--hours", "0.005", "--interval-min", "0.05", "--dry-run"],
+      cwd: recoveryDir,
+      deps: recDeps
+    });
+    assert.ok(recSummary.cycles >= 1);
+    rmSync(recoveryDir, { recursive: true, force: true });
 
     const reportMd = readFileSync(path.join(reportsDir, "morning-report.md"), "utf8");
     assert.ok(reportMd.includes(`${summary.attemptedCount} Attempted | ${summary.fixedCount} Fixed`));
