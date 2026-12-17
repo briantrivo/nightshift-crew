@@ -1,0 +1,26 @@
+{
+  "name": "nightshift-crew",
+  "version": "0.1.0",
+  "description": "Autonomous crash-safe Night Shift engineering crew built with Omega + Tirion + SonarQube Cloud",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "nightshift": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node src/cli.mjs start",
+    "resume": "node src/cli.mjs resume",
+    "status": "node src/cli.mjs status",
+    "report": "node src/cli.mjs report",
+    "demo-crash": "node scripts/pull-the-plug-test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.3.0",
+    "@future-agi/omega-memory": "^1.3.0",
+    "@future-agi/omega-sdk": "^1.3.0"
+  }
+}

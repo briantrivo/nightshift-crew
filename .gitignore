@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+state/
+coverage/
+*.tmp
+.DS_Store
+Thumbs.db
