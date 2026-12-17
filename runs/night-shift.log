@@ -1,1 +1,491 @@
 [2026-12-17T02:00:39.981Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T06:26:37.451Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=6.25, intervalMin=15, dryRun=true
+[2026-12-17T06:26:37.454Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T06:26:38.823Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T06:26:38.835Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T06:26:38.869Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T06:26:38.882Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T06:26:38.885Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T06:26:38.891Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T06:26:38.894Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T06:26:38.902Z] [INFO] [QualityGatekeeper] Test suite FAILED
+[2026-12-17T06:26:38.905Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T06:26:38.911Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T06:26:38.920Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T06:26:38.925Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T06:26:38.928Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T06:26:38.936Z] [INFO] [QualityGatekeeper] Test suite FAILED
+[2026-12-17T06:26:38.939Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T06:26:38.946Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T06:26:38.955Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T06:26:39.372Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T06:26:39.374Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T06:26:39.379Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T06:26:39.398Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
+[2026-12-17T06:31:44.244Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=6.25, intervalMin=15, dryRun=true
+[2026-12-17T06:31:44.246Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T06:31:45.373Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T06:31:45.387Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T06:31:45.418Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T06:31:45.434Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T06:31:45.440Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T06:31:45.444Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T06:31:45.450Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T06:31:45.455Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T06:31:45.461Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T06:31:45.466Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T06:31:45.471Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T06:31:45.477Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T06:31:45.484Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T06:31:45.489Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T06:31:45.503Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
+[2026-12-17T06:32:51.750Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=6.25, intervalMin=15, dryRun=true
+[2026-12-17T06:32:51.752Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T06:32:53.049Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T06:32:53.063Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T06:32:53.094Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T06:32:53.112Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T06:32:53.117Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T06:32:53.123Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T06:32:53.128Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T06:32:53.133Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T06:32:53.139Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T06:32:53.144Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T06:32:53.149Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T06:32:53.156Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T06:32:53.162Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T06:32:53.167Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T06:32:53.180Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
+[2026-12-17T06:34:10.825Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=6.25, intervalMin=15, dryRun=true
+[2026-12-17T06:34:10.828Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T06:34:12.209Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T06:34:12.221Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T06:34:12.260Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T06:34:12.276Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T06:34:12.279Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T06:34:12.295Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T06:34:12.299Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T06:34:58.108Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T06:34:58.111Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T06:34:59.463Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T06:34:59.476Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T06:34:59.485Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T06:34:59.489Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T06:35:43.904Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T06:35:43.909Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T06:35:45.370Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T06:35:45.386Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T06:35:45.631Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T06:35:45.632Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T06:35:45.643Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T06:35:45.672Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
+[2026-12-17T06:50:45.692Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #2 (daemon-2026-12-17-c2)
+[2026-12-17T06:50:47.695Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T06:50:47.697Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c2 with 2 item(s)
+[2026-12-17T06:50:47.700Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T06:50:47.704Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T06:50:47.705Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T06:50:47.710Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T06:50:47.713Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T06:51:33.766Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T06:51:33.770Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T06:51:35.271Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T06:51:35.281Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T06:51:35.290Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T06:51:35.294Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T06:52:20.522Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T06:52:20.525Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T06:52:21.854Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T06:52:21.869Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T06:52:22.072Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T06:52:22.073Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T06:52:22.082Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T06:52:22.110Z] [INFO] [ShiftDaemon] Cycle #2 complete; sleeping 900s until next heartbeat.
+[2026-12-17T07:07:22.124Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #3 (daemon-2026-12-17-c3)
+[2026-12-17T07:07:23.931Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T07:07:23.933Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c3 with 2 item(s)
+[2026-12-17T07:07:23.936Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T07:07:23.940Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T07:07:23.941Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T07:07:23.945Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T07:07:23.947Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T07:08:10.066Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:08:10.070Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T07:08:11.502Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T07:08:11.513Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T07:08:11.521Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T07:08:11.525Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T07:08:57.783Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:08:57.787Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T07:08:59.162Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T07:08:59.179Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T07:08:59.219Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T07:08:59.222Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T07:08:59.236Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T07:08:59.267Z] [INFO] [ShiftDaemon] Cycle #3 complete; sleeping 900s until next heartbeat.
+[2026-12-17T07:23:59.276Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #4 (daemon-2026-12-17-c4)
+[2026-12-17T07:24:01.001Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T07:24:01.003Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c4 with 2 item(s)
+[2026-12-17T07:24:01.006Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T07:24:01.011Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T07:24:01.012Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T07:24:01.017Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T07:24:01.021Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T07:24:46.636Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:24:46.640Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T07:24:47.950Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T07:24:47.961Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T07:24:47.970Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T07:24:47.974Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T07:25:33.088Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:25:33.091Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T07:25:34.456Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T07:25:34.473Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T07:25:34.504Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T07:25:34.505Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T07:25:34.512Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T07:25:34.542Z] [INFO] [ShiftDaemon] Cycle #4 complete; sleeping 900s until next heartbeat.
+[2026-12-17T07:40:34.543Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #5 (daemon-2026-12-17-c5)
+[2026-12-17T07:40:36.465Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T07:40:36.467Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c5 with 2 item(s)
+[2026-12-17T07:40:36.470Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T07:40:36.476Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T07:40:36.477Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T07:40:36.482Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T07:40:36.485Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T07:41:24.885Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:41:24.888Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T07:41:26.256Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T07:41:26.268Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T07:41:26.275Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T07:41:26.278Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T07:42:12.502Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:42:12.505Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T07:42:13.950Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T07:42:13.965Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T07:42:13.996Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T07:42:13.997Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T07:42:14.004Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T07:42:14.033Z] [INFO] [ShiftDaemon] Cycle #5 complete; sleeping 900s until next heartbeat.
+[2026-12-17T07:57:14.047Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #6 (daemon-2026-12-17-c6)
+[2026-12-17T07:57:15.576Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T07:57:15.577Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c6 with 2 item(s)
+[2026-12-17T07:57:15.579Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T07:57:15.581Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T07:57:15.581Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T07:57:15.583Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T07:57:15.585Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T07:57:50.230Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:57:50.231Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T07:57:51.870Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T07:57:51.877Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T07:57:51.880Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T07:57:51.882Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T07:58:25.966Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T07:58:25.968Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T07:58:27.327Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T07:58:27.336Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T07:58:27.358Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T07:58:27.359Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T07:58:27.364Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T07:58:27.384Z] [INFO] [ShiftDaemon] Cycle #6 complete; sleeping 900s until next heartbeat.
+[2026-12-17T08:13:27.392Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #7 (daemon-2026-12-17-c7)
+[2026-12-17T08:13:31.253Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T08:13:31.254Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c7 with 2 item(s)
+[2026-12-17T08:13:31.256Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T08:13:31.258Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T08:13:31.259Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T08:13:31.261Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T08:13:31.263Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T08:14:04.980Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T08:14:04.981Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T08:14:06.826Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T08:14:06.832Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T08:14:06.837Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T08:14:06.839Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T08:14:39.900Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T08:14:39.902Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T08:14:41.411Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T08:14:41.418Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T08:14:41.434Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T08:14:41.435Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T08:14:41.438Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T08:14:41.450Z] [INFO] [ShiftDaemon] Cycle #7 complete; sleeping 900s until next heartbeat.
+[2026-12-17T08:29:41.457Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #8 (daemon-2026-12-17-c8)
+[2026-12-17T08:29:43.041Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T08:29:43.042Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c8 with 2 item(s)
+[2026-12-17T08:29:43.044Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T08:29:43.046Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T08:29:43.046Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T08:29:43.048Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T08:29:43.050Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T08:30:17.870Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T08:30:17.871Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T08:30:19.932Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T08:30:19.936Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T08:30:19.940Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T08:30:19.941Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T08:30:54.938Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T08:30:54.939Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T08:30:57.765Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T08:30:57.782Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T08:30:57.857Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T08:30:57.858Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T08:30:57.872Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T08:30:57.940Z] [INFO] [ShiftDaemon] Cycle #8 complete; sleeping 900s until next heartbeat.
+[2026-12-17T08:47:19.530Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=4.5, intervalMin=15, dryRun=true
+[2026-12-17T08:47:19.547Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T08:47:22.869Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T08:47:22.886Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T08:47:22.945Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T08:47:22.978Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T08:47:22.988Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T08:47:23.012Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T08:47:23.069Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T08:47:23.086Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T08:47:23.108Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T08:47:23.120Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T08:47:23.135Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T08:47:23.156Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T08:47:23.179Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T08:47:23.193Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T08:47:23.278Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
+[2026-12-17T09:02:23.291Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #2 (daemon-2026-12-17-c2)
+[2026-12-17T09:02:26.063Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T09:02:26.064Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c2 with 2 item(s)
+[2026-12-17T09:02:26.068Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T09:02:26.073Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T09:02:26.077Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T09:02:26.082Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T09:02:26.086Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T09:02:26.093Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T09:02:26.100Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T09:02:26.107Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T09:02:26.116Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T09:02:26.125Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T09:02:26.135Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T09:02:26.143Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T09:02:26.170Z] [INFO] [ShiftDaemon] Cycle #2 complete; sleeping 900s until next heartbeat.
+[2026-12-17T09:17:26.174Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #3 (daemon-2026-12-17-c3)
+[2026-12-17T09:17:28.236Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T09:17:28.237Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c3 with 2 item(s)
+[2026-12-17T09:17:28.238Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T09:17:28.240Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T09:17:28.243Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T09:17:28.246Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T09:17:28.249Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T09:17:28.253Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T09:17:28.256Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T09:17:28.260Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T09:17:28.265Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T09:17:28.269Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T09:17:28.273Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T09:17:28.277Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T09:17:28.290Z] [INFO] [ShiftDaemon] Cycle #3 complete; sleeping 900s until next heartbeat.
+[2026-12-17T09:32:28.301Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #4 (daemon-2026-12-17-c4)
+[2026-12-17T09:32:30.079Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T09:32:30.080Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c4 with 2 item(s)
+[2026-12-17T09:32:30.084Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T09:32:30.088Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T09:32:30.092Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T09:32:30.095Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T09:32:30.100Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T09:32:30.105Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T09:32:30.111Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T09:32:30.118Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T09:32:30.125Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T09:32:30.133Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T09:32:30.141Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T09:32:30.149Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T09:32:30.172Z] [INFO] [ShiftDaemon] Cycle #4 complete; sleeping 900s until next heartbeat.
+[2026-12-17T09:47:30.181Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #5 (daemon-2026-12-17-c5)
+[2026-12-17T09:47:32.039Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T09:47:32.040Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c5 with 2 item(s)
+[2026-12-17T09:47:32.042Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T09:47:32.044Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T09:47:32.046Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T09:47:32.049Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T09:47:32.051Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T09:47:32.054Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T09:47:32.058Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T09:47:32.063Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T09:47:32.066Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T09:47:32.070Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T09:47:32.075Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T09:47:32.079Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T09:47:32.091Z] [INFO] [ShiftDaemon] Cycle #5 complete; sleeping 900s until next heartbeat.
+[2026-12-17T10:02:32.091Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #6 (daemon-2026-12-17-c6)
+[2026-12-17T10:02:35.000Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T10:02:35.000Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c6 with 2 item(s)
+[2026-12-17T10:02:35.002Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T10:02:35.004Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T10:02:35.007Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T10:02:35.009Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T10:02:35.012Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T10:02:35.015Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T10:02:35.018Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T10:02:35.022Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T10:02:35.025Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T10:02:35.029Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T10:02:35.033Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T10:02:35.037Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T10:02:35.048Z] [INFO] [ShiftDaemon] Cycle #6 complete; sleeping 900s until next heartbeat.
+[2026-12-17T10:17:33.047Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #7 (daemon-2026-12-17-c7)
+[2026-12-17T10:17:35.040Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T10:17:35.041Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c7 with 2 item(s)
+[2026-12-17T10:17:35.043Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T10:17:35.046Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T10:17:35.049Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T10:17:35.052Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T10:17:35.056Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T10:17:35.060Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T10:17:35.063Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T10:17:35.068Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T10:17:35.073Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T10:17:35.079Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T10:17:35.084Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T10:17:35.089Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T10:17:35.108Z] [INFO] [ShiftDaemon] Cycle #7 complete; sleeping 900s until next heartbeat.
+[2026-12-17T10:32:35.111Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #8 (daemon-2026-12-17-c8)
+[2026-12-17T10:32:36.703Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T10:32:36.703Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c8 with 2 item(s)
+[2026-12-17T10:32:36.705Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T10:32:36.707Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T10:32:36.709Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T10:32:36.711Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T10:32:36.714Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T10:32:36.716Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T10:32:36.719Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T10:32:36.724Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T10:32:36.728Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T10:32:36.732Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T10:32:36.736Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T10:32:36.740Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T10:32:36.752Z] [INFO] [ShiftDaemon] Cycle #8 complete; sleeping 900s until next heartbeat.
+[2026-12-17T10:47:36.766Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #9 (daemon-2026-12-17-c9)
+[2026-12-17T10:47:38.579Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T10:47:38.580Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c9 with 2 item(s)
+[2026-12-17T10:47:38.581Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T10:47:38.584Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T10:47:38.584Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T10:47:38.587Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T10:47:38.589Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T10:48:15.367Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T10:48:15.369Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T10:48:16.801Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T10:48:16.806Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T10:48:16.810Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T10:48:16.811Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T10:48:50.937Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T10:48:50.938Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T10:48:52.414Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T10:48:52.422Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T10:48:52.601Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T10:48:52.601Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T10:48:52.612Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T10:48:52.626Z] [INFO] [ShiftDaemon] Cycle #9 complete; sleeping 900s until next heartbeat.
+[2026-12-17T11:03:52.635Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #10 (daemon-2026-12-17-c10)
+[2026-12-17T11:03:54.246Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T11:03:54.247Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c10 with 2 item(s)
+[2026-12-17T11:03:54.248Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T11:03:54.251Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T11:03:54.251Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T11:03:54.253Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T11:03:54.255Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T11:04:29.616Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:04:29.618Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T11:04:33.091Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T11:04:33.095Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T11:04:33.100Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T11:04:33.101Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T11:05:06.869Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:05:06.871Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T11:05:09.133Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T11:05:09.140Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T11:05:09.158Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T11:05:09.159Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T11:05:09.163Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T11:05:09.175Z] [INFO] [ShiftDaemon] Cycle #10 complete; sleeping 900s until next heartbeat.
+[2026-12-17T11:20:09.180Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #11 (daemon-2026-12-17-c11)
+[2026-12-17T11:20:11.068Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T11:20:11.069Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c11 with 2 item(s)
+[2026-12-17T11:20:11.070Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T11:20:11.072Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T11:20:11.073Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T11:20:11.075Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T11:20:11.076Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T11:20:44.509Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:20:44.511Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T11:20:45.924Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T11:20:45.929Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T11:20:45.933Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T11:20:45.935Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T11:21:20.910Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:21:20.912Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T11:21:22.678Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T11:21:22.684Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T11:21:22.705Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T11:21:22.705Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T11:21:22.710Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T11:21:22.722Z] [INFO] [ShiftDaemon] Cycle #11 complete; sleeping 900s until next heartbeat.
+[2026-12-17T11:36:22.735Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #12 (daemon-2026-12-17-c12)
+[2026-12-17T11:36:24.401Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T11:36:24.402Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c12 with 2 item(s)
+[2026-12-17T11:36:24.403Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T11:36:24.405Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T11:36:24.406Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T11:36:24.408Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T11:36:24.410Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T11:36:58.758Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:36:58.759Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T11:37:00.224Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T11:37:00.229Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T11:37:00.233Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T11:37:00.235Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T11:37:36.531Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:37:36.532Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T11:37:38.556Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T11:37:38.562Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T11:37:38.583Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T11:37:38.584Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T11:37:38.588Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T11:37:38.600Z] [INFO] [ShiftDaemon] Cycle #12 complete; sleeping 900s until next heartbeat.
+[2026-12-17T11:52:38.607Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #13 (daemon-2026-12-17-c13)
+[2026-12-17T11:52:44.253Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T11:52:44.255Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c13 with 2 item(s)
+[2026-12-17T11:52:44.259Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T11:52:44.266Z] [INFO] [ShiftScout] Queue locked with 2 item(s)
+[2026-12-17T11:52:44.267Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T11:52:44.278Z] [INFO] [TirionBridge] Task flaky-timeout-stabilize attempt 1/3 exit=0
+[2026-12-17T11:52:44.282Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T11:54:19.357Z] [INFO] [QualityGatekeeper] Test suite PASSED
+[2026-12-17T11:54:19.359Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T11:54:21.365Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T11:54:21.374Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T11:54:21.384Z] [INFO] [TirionBridge] Task debt-complexity-guard attempt 1/3 exit=0
+[2026-12-17T11:54:21.387Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T11:55:03.419Z] [INFO] [QualityGatekeeper] Test suite FAILED
+[2026-12-17T11:55:03.424Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T11:55:03.438Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T11:55:03.464Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T11:55:04.730Z] [INFO] [MorningBrief] Generated morning-report.md and morning-report.html
+[2026-12-17T11:55:04.732Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T11:55:04.799Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T11:55:05.012Z] [INFO] [ShiftDaemon] Cycle #13 complete; sleeping 900s until next heartbeat.
+[2026-12-17T12:16:33.817Z] [INFO] [ShiftDaemon] Starting unattended supervisor: targetHours=1, intervalMin=15, dryRun=true
+[2026-12-17T12:16:33.822Z] [INFO] [ShiftDaemon] Starting heartbeat cycle #1 (daemon-2026-12-17-c1)
+[2026-12-17T12:16:35.086Z] [INFO] [ShiftScout] Discovered 2 work item(s)
+[2026-12-17T12:16:35.096Z] [INFO] [NightShift] Starting shift daemon-2026-12-17-c1 with 2 item(s)
+[2026-12-17T12:16:35.126Z] [INFO] [OmegaWorkflow] Completed superstep=0 node=input
+[2026-12-17T12:16:35.143Z] [INFO] [OmegaWorkflow] Completed superstep=1 node=scout
+[2026-12-17T12:16:35.148Z] [INFO] [OmegaWorkflow] Completed superstep=2 node=tirion_fix_flaky-timeout-stabilize
+[2026-12-17T12:16:35.153Z] [INFO] [OmegaWorkflow] Completed superstep=3 node=verify_tests_flaky-timeout-stabilize
+[2026-12-17T12:16:35.157Z] [INFO] [OmegaWorkflow] Completed superstep=4 node=sonarqube_gate_flaky-timeout-stabilize
+[2026-12-17T12:16:35.164Z] [INFO] [OmegaWorkflow] Completed superstep=5 node=open_draft_pr_flaky-timeout-stabilize
+[2026-12-17T12:16:35.170Z] [INFO] [OmegaWorkflow] Completed superstep=6 node=tirion_fix_debt-complexity-guard
+[2026-12-17T12:16:35.176Z] [INFO] [OmegaWorkflow] Completed superstep=7 node=verify_tests_debt-complexity-guard
+[2026-12-17T12:16:35.184Z] [INFO] [OmegaWorkflow] Completed superstep=8 node=sonarqube_gate_debt-complexity-guard
+[2026-12-17T12:16:35.190Z] [INFO] [OmegaWorkflow] Completed superstep=9 node=open_draft_pr_debt-complexity-guard
+[2026-12-17T12:16:35.198Z] [INFO] [OmegaWorkflow] Completed superstep=10 node=morning_brief
+[2026-12-17T12:16:35.204Z] [INFO] [OmegaWorkflow] Completed superstep=11 node=final
+[2026-12-17T12:16:35.222Z] [INFO] [ShiftDaemon] Cycle #1 complete; sleeping 900s until next heartbeat.
